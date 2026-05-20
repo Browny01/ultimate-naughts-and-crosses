@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultimate Naughts And Crosses</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="home-screen" class="screen home-screen">
+      <div class="home-blur-stage" aria-hidden="true">
+        <div class="preview-title">Ultimate Naughts &amp; Crosses</div>
+        <div class="preview-hud">
+          <span>Score</span>
+          <strong>180</strong>
+        </div>
+        <div class="preview-controls">
+          <span class="preview-dot">i</span>
+          <span class="preview-pill">Restart</span>
+          <span class="preview-pill">Leave</span>
+        </div>
+        <div class="preview-board">
+          <span>X</span>
+          <span>O</span>
+          <span></span>
+          <span></span>
+          <span>X</span>
+          <span>O</span>
+          <span>O</span>
+          <span></span>
+          <span>X</span>
+        </div>
+        <p class="preview-footer">The aim is not to win, the aim is to not lose</p>
+      </div>
+
+      <div class="home-content">
+        <h1 class="home-title">Ultimate Naughts &amp; Crosses</h1>
+        <p class="home-subtitle">The aim is not to win, the aim is to not lose</p>
+
+        <div class="mode-grid" aria-label="Game modes">
+          <div class="mode-row">
+            <button class="mode-button normal" data-mode="normal" type="button">Normal</button>
+            <button class="mode-button hard" data-mode="hard" type="button">Hard</button>
+          </div>
+          <div class="mode-row">
+            <button class="mode-button neutral wide" data-mode="two-player" type="button">Two-Player</button>
+          </div>
+          <div class="mode-row">
+            <button class="mode-button neutral wide" data-mode="simulate" type="button">Simulate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <h1 class="game-title">Ultimate Naughts &amp; Crosses</h1>
+
+      <section class="hud" aria-label="Scoreboard">
+        <p class="score-label">Score</p>
+        <p id="score-value" class="score-value">0</p>
+        <p class="score-label best-label">Best</p>
+        <p id="best-score-value" class="best-score-value">0</p>
+      </section>
+
+      <button id="info-btn" class="icon-button" type="button" aria-label="Game information">i</button>
+      <button id="restart-btn" class="ghost-button" type="button">Restart Game</button>
+      <button id="leave-btn" class="icon-button leave-button" type="button" aria-label="Return to home">
+        &#x2715;
+      </button>
+
+      <main class="app-shell">
+        <section class="game-area">
+          <div class="board-frame">
+            <div id="board" class="board" aria-label="Game board"></div>
+          </div>
+
+          <div id="expansion-picker" class="expansion-picker hidden" aria-live="polite">
+            <p class="expansion-title">Choose where the board expands</p>
+            <div class="expansion-actions">
+              <button class="expansion-button" data-side="top" type="button">Top</button>
+              <button class="expansion-button" data-side="right" type="button">Right</button>
+              <button class="expansion-button" data-side="bottom" type="button">Bottom</button>
+              <button class="expansion-button" data-side="left" type="button">Left</button>
+            </div>
+          </div>
+
+          <p id="turn-status" class="turn-status" aria-live="polite"></p>
+        </section>
+      </main>
+
+      <footer class="rules">The aim is not to win, the aim is to not lose</footer>
+    </section>
+
+    <div id="result-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <p class="modal-kicker">Run Complete</p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-copy" class="modal-copy"></p>
+        <button id="new-game-btn" class="modal-button" type="button">New Game</button>
+      </div>
+    </div>
+
+    <div id="info-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card info-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
+        <p class="modal-kicker">How It Works</p>
+        <h2 id="info-title">Rules &amp; Scoring</h2>
+        <p class="modal-copy">
+          Survive as long as possible. If the board fills up, a new row or column appears and the board gets larger.
+        </p>
+        <p class="modal-copy">
+          Every unlocked row or column is worth 10 points. Every fresh line of 3 Xs is worth 100 points.
+        </p>
+        <button id="close-info-btn" class="modal-button" type="button">Close</button>
+      </div>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
